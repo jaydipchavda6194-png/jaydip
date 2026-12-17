@@ -1,5 +1,12 @@
-FROM httpd:2.4
-WORKDIR /usr/local/apache2/htdocs/
-COPY . /usr/local/apache2/htdocs/
+FROM ubuntu:latest
+
+RUN apt update && \
+    apt install -y apache2 && \
+    rm -rf /var/www/html/*
+
+COPY . /var/www/html/
+
 EXPOSE 80
-CMD ["httpd-foreground"]
+
+CMD ["apachectl", "-D", "FOREGROUND"]
+
